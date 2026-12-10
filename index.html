@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Study Buddy — Study Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Study Buddy home"><span class="brand-mark">✳</span> study buddy</a>
+      <span class="local-note"><span class="status-dot"></span> Your study log is saved on this device</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A little progress adds up</p>
+        <h1 id="page-title">Make time for<br><span>what matters.</span></h1>
+        <p class="intro">Log your study sessions and see your effort grow, one focused block at a time.</p>
+      </div>
+      <div class="hero-doodle" aria-hidden="true"><span>✎</span><i></i><b></b></div>
+    </section>
+
+    <section class="stats" aria-label="Study summary">
+      <article class="stat-card stat-highlight"><span class="stat-icon">◷</span><div><p class="stat-label">Today</p><p class="stat-value"><span id="today-hours">0</span><small> hrs</small> <span id="today-minutes">0</span><small> min</small></p></div></article>
+      <article class="stat-card"><span class="stat-icon">▤</span><div><p class="stat-label">Sessions logged</p><p class="stat-value"><span id="session-count">0</span><small> sessions</small></p></div></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><div><p class="stat-label">All-time study</p><p class="stat-value"><span id="total-hours">0</span><small> hrs</small> <span id="total-minutes">0</span><small> min</small></p></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="section-heading"><div><p class="eyebrow">Keep the momentum</p><h2 id="form-heading">Log a session</h2></div><span class="heading-spark" aria-hidden="true">✦</span></div>
+        <form id="session-form">
+          <label for="subject">What did you study?</label>
+          <input id="subject" name="subject" type="text" maxlength="60" placeholder="e.g. Biology, Spanish…" required>
+          <div class="field-row">
+            <div class="field-group"><label for="duration">How long?</label><div class="input-with-unit"><input id="duration" name="duration" type="number" min="1" max="1440" placeholder="25" required><span>minutes</span></div></div>
+            <div class="field-group"><label for="study-date">When?</label><input id="study-date" name="date" type="date" required></div>
+          </div>
+          <label for="notes">Quick note <span class="optional">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="2" maxlength="160" placeholder="What did you work on?"></textarea>
+          <button class="primary-button" type="submit"><span>＋</span> Add study session</button>
+        </form>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-heading">
+        <div class="history-header"><div class="section-heading"><div><p class="eyebrow">Look how far you’ve come</p><h2 id="history-heading">Recent sessions</h2></div></div><button id="clear-button" class="text-button" type="button" hidden>Clear all</button></div>
+        <div id="session-list" class="session-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state"><div class="empty-icon">✎</div><h3>Your first session starts here</h3><p>Add a study session and it’ll show up right here.</p></div>
+      </section>
+    </div>
+    <footer>Made for the small steps that lead to big things <span>✦</span></footer>
+  </main>
+</body>
+</html>
